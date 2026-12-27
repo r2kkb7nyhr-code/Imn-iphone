@@ -1,0 +1,28 @@
+name: Build IMN
+on:
+  workflow_dispatch:
+  
+  push:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: unzip -o IMNv7.zip
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project IMN.xcodeproj -scheme IMN -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/IMN.app Payload/
+          zip -r IMN-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IMN-unsigned-ipa
+          path: IMN-unsigned.ipa
