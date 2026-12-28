@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip
-        run: unzip -o IMNv7.zip
+        run: unzip -o IMNv8.zip
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate project
